@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.heure.outputs.go == 'oui'
         with:
-          node-version: 20
+          node-version: 24
       - run: npm install
         if: steps.heure.outputs.go == 'oui'
       - run: node scripts/scrape.mjs
