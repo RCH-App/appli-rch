@@ -1,0 +1,22 @@
+{
+  "actus": [
+    {
+      "tag": "Club",
+      "titre": "Bienvenue sur l'appli du RCH",
+      "texte": "Les actus du club apparaîtront ici. Les admins peuvent les modifier dans le fichier manuel.json.",
+      "date": "2026-11-26"
+    }
+  ],
+  "infos": {
+    "adresse": "2 Quartier Savary, 14200 Hérouville-Saint-Clair",
+    "entrainements": "À compléter",
+    "tel": "",
+    "mail": "",
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": "",
+    "site": ""
+  },
+  "surcharges": {}
+}
