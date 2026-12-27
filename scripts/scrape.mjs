@@ -14,39 +14,78 @@ const COMPETS = {
     club: BASE + "/clubs/r-c-herouvillais/competitions/normandie-reserves-regionales-2-championnat-territorial/qualification-50165"
   }
 };
+const HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.5"
+};
 
 const clean = t => t.replace(/\s+/g, " ").replace(/[−–]/g, "-").trim();
+const pause = ms => new Promise(r => setTimeout(r, ms));
 
 async function page(url) {
-  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (appli RCH)" } });
-  if (!r.ok) throw new Error(url + " -> HTTP " + r.status);
-  return cheerio.load(await r.text());
+  let derniere;
+  for (let essai = 1; essai <= 3; essai++) {
+    try {
+      const r = await fetch(url, { headers: HEADERS });
+      if (r.status >= 500) throw new Error("HTTP " + r.status);
+      if (!r.ok) throw new Error(url + " -> HTTP " + r.status);
+      const html = await r.text();
+      return { $: cheerio.load(html), status: r.status, html };
+    } catch (e) { derniere = e; await pause(2000 * essai); }
+  }
+  throw derniere;
+}
+
+// Texte d'un élément avec une espace entre chaque morceau ; les images sont remplacées par leur texte alternatif
+export function texte($, el) {
+  const out = [];
+  const marche = n => {
+    if (n.type === "text") out.push(n.data);
+    else if (n.type === "tag") {
+      if (n.name === "img") out.push(" " + (n.attribs.alt || "") + " ");
+      else (n.children || []).forEach(marche);
+      out.push(" ");
+    }
+  };
+  marche($(el).get(0));
+  return clean(out.join(" "));
 }
 
 // Exemple de texte lu : "Journée 6 22/11/2026 15:00 RC Alencon logo RC Alencon 31-10 Terminé RC Herouvillais logo RC Herouvillais"
 export const MOTIF = /Journée (\d+) (\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}) (.+?) logo \7 (?:(\d+)-(\d+) Terminé )?(.+?) logo \10$/;
 
-export function analyserTexte(t) {
-  const m = clean(t).match(MOTIF);
-  if (!m) return null;
+// Lit un lien de match : date, heure, équipes (dans l'ordre domicile / extérieur) et score éventuel
+export function analyserLien($, a) {
+  const t = texte($, a);
+  const d = t.match(/(\d{2})\/(\d{2})\/(\d{4})\D+?(\d{1,2}):(\d{2})/);
+  if (!d) return null;
+  let home, away;
+  const noms = $(a).find("img").map((_, i) => ($(i).attr("alt") || "").trim()).get()
+    .filter(x => / logo$/i.test(x)).map(x => x.replace(/ logo$/i, "").trim());
+  if (noms.length >= 2) [home, away] = noms;
+  else { const m = t.match(MOTIF); if (!m) return null; home = m[7]; away = m[10]; }
+  const reste = t.replace(d[0], " ");
+  const sc = reste.match(/(?<![\d\/:])(\d{1,3})\s*-\s*(\d{1,3})(?![\d\/:])/);
   return {
-    d: `${m[4]}-${m[3]}-${m[2]}`, h: `${m[5]}h${m[6]}`,
-    home: m[7], away: m[10],
-    s: m[8] === undefined ? null : [Number(m[8]), Number(m[9])]
+    d: `${d[3]}-${d[2]}-${d[1]}`, h: `${d[4].padStart(2, "0")}h${d[5]}`,
+    home, away, s: sc ? [Number(sc[1]), Number(sc[2])] : null
   };
 }
 
-function lireMatchs($) {
+function lireMatchs($, k) {
+  const liens = $('a[href*="/match/"]').toArray();
   const vus = new Set(), out = [];
-  $('a[href*="/match/"]').each((_, a) => {
+  for (const a of liens) {
     const href = $(a).attr("href");
-    if (vus.has(href)) return;
+    if (vus.has(href)) continue;
     vus.add(href);
-    const $a = $(a).clone();
-    $a.find("img").each((_, i) => { $(i).replaceWith(" " + ($(i).attr("alt") || "") + " "); });
-    const x = analyserTexte($a.text());
+    const x = analyserLien($, a);
     if (x) out.push(x);
-  });
+  }
+  console.log(`[${k}] liens de match trouvés : ${vus.size}, lus : ${out.length}`);
+  if (vus.size === 0) console.log(`[${k}] Début de la page reçue :`, clean($("body").text()).slice(0, 300));
+  else if (out.length === 0) console.log(`[${k}] Exemple de lien :`, texte($, liens[0]).slice(0, 200), "| HTML :", $.html(liens[0]).slice(0, 400));
   return out;
 }
 
@@ -63,9 +102,9 @@ function lireClassement($) {
 }
 
 function lireStats($) {
-  const txt = clean($("body").text());
-  const conc = txt.match(/(\d+)\s*Points concédés/);
-  const ecart = txt.match(/([+-]?\d+)\s*Écart de points/);
+  const txt = texte($, $("body"));
+  const conc = txt.match(/(?<![\d+-])(\d+)\s*Points concédés/);
+  const ecart = txt.match(/(?<![\d])([+-]?\d+)\s*Écart de points/);
   if (!conc || !ecart) throw new Error("Stats introuvables");
   const concedes = Number(conc[1]), e = Number(ecart[1]);
   return { marques: concedes + e, concedes, ecart: e };
@@ -73,27 +112,46 @@ function lireStats($) {
 
 async function main() {
   const aujourdhui = new Date().toISOString().slice(0, 10);
-  const matchs = {}, classement = {}, stats = {};
-  for (const k of ["p", "r"]) {
-    const liste = lireMatchs(await page(COMPETS[k].cal)).filter(x => x.home === CLUB || x.away === CLUB);
-    if (liste.length < 10) throw new Error(`Seulement ${liste.length} matchs lus pour "${k}" : la page a peut-être changé`);
-    for (const x of liste) {
-      const dom = x.home === CLUB;
-      const e = (matchs[x.d] ??= { d: x.d, adv: dom ? x.away : x.home, dom });
-      e["h" + k] = x.h;
-      if (x.s) {
-        e[k] = dom ? x.s : [x.s[1], x.s[0]]; // toujours [RCH, adversaire]
-        if (k === "r" && x.d > aujourdhui) e.nr = "Forfait de l'adversaire (score attribué par la FFR)";
-      }
-    }
-    const $club = await page(COMPETS[k].club);
-    classement[k] = lireClassement($club);
-    if (classement[k].length < 6) throw new Error(`Classement illisible pour "${k}"`);
-    stats[k] = lireStats($club);
-  }
-  const nouveau = { matchs: Object.values(matchs).sort((a, b) => a.d.localeCompare(b.d)), classement, stats };
   let ancien = {};
   try { ancien = JSON.parse(fs.readFileSync("data.json", "utf8")); } catch {}
+  // On part des données précédentes : ce qui ne peut pas être relu est conservé.
+  const matchs = {};
+  for (const m of ancien.matchs || []) matchs[m.d] = { ...m };
+  const classement = { ...(ancien.classement || {}) }, stats = { ...(ancien.stats || {}) };
+  const reussi = { p: false, r: false };
+
+  for (const k of ["p", "r"]) {
+    try {
+      const { $, status, html } = await page(COMPETS[k].cal);
+      console.log(`[${k}] calendrier : HTTP ${status}, ${html.length} octets, titre « ${$("title").text().trim().slice(0, 80)} »`);
+      const liste = lireMatchs($, k).filter(x => x.home === CLUB || x.away === CLUB);
+      console.log(`[${k}] matchs du club : ${liste.length}`);
+      if (liste.length < 10) throw new Error(`Seulement ${liste.length} matchs du club lus pour "${k}"`);
+      for (const x of liste) {
+        const dom = x.home === CLUB;
+        const e = (matchs[x.d] ??= { d: x.d });
+        e.adv = dom ? x.away : x.home; e.dom = dom;
+        e["h" + k] = x.h;
+        delete e[k]; if (k === "r") delete e.nr;
+        if (x.s) {
+          e[k] = dom ? x.s : [x.s[1], x.s[0]]; // toujours [RCH, adversaire]
+          if (k === "r" && x.d > aujourdhui) e.nr = "Forfait de l'adversaire (score attribué par la FFR)";
+        }
+      }
+      reussi[k] = true;
+      try {
+        const { $: $c } = await page(COMPETS[k].club);
+        const c = lireClassement($c);
+        if (c.length >= 6) classement[k] = c; else console.log(`::warning::Classement "${k}" illisible (${c.length} lignes) : ancien classement conservé`);
+        stats[k] = lireStats($c);
+      } catch (e) { console.log(`::warning::Classement ou stats "${k}" non mis à jour : ${e.message}`); }
+    } catch (e) {
+      console.log(`::${k === "p" ? "error" : "warning"}::Compétition "${k}" non mise à jour : ${e.message}`);
+    }
+  }
+  if (!reussi.p) throw new Error("La lecture de la Première a échoué : voir les lignes [p] ci-dessus.");
+
+  const nouveau = { matchs: Object.values(matchs).sort((a, b) => a.d.localeCompare(b.d)), classement, stats };
   const memes = JSON.stringify({ matchs: ancien.matchs, classement: ancien.classement, stats: ancien.stats }) === JSON.stringify(nouveau);
   if (memes) { console.log("Aucun changement."); return; }
   fs.writeFileSync("data.json", JSON.stringify({ maj: new Date().toISOString(), ...nouveau }, null, 1));
