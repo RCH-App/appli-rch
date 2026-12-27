@@ -1,11 +1,11 @@
 {
- "maj": "2026-11-26T12:00:00.000Z",
+ "maj": "2026-12-27T15:46:13.385Z",
  "matchs": [
   {
    "d": "2026-09-27",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C St Lois",
+   "adv": "RC St Lois",
    "dom": false,
    "p": [
     31,
@@ -20,7 +20,7 @@
    "d": "2026-10-04",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Bocage Virois",
+   "adv": "RC Du Bocage Virois",
    "dom": false,
    "p": [
     21,
@@ -35,7 +35,7 @@
    "d": "2026-10-11",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "C.A Aiglon",
+   "adv": "CA Aiglon",
    "dom": true,
    "p": [
     27,
@@ -50,7 +50,7 @@
    "d": "2026-11-08",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Cherbourg Hague",
+   "adv": "RC Cherbourg Hague",
    "dom": false,
    "p": [
     22,
@@ -65,7 +65,7 @@
    "d": "2026-11-15",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "Dieppe U.C",
+   "adv": "Dieppe Universitaire Club",
    "dom": true,
    "p": [
     19,
@@ -80,7 +80,7 @@
    "d": "2026-11-22",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Alençon",
+   "adv": "RC Alencon",
    "dom": false,
    "p": [
     10,
@@ -95,133 +95,144 @@
    "d": "2026-12-06",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "Bayeux R.C",
+   "adv": "Bayeux Rugby Club",
    "dom": true,
+   "p": [
+    47,
+    31
+   ],
    "r": [
     25,
     0
-   ],
-   "nr": "Forfait de l'adversaire (25-0 attribué par la FFR)"
+   ]
   },
   {
    "d": "2026-12-13",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C St Lois",
-   "dom": true
+   "adv": "RC St Lois",
+   "dom": true,
+   "p": [
+    34,
+    36
+   ],
+   "r": [
+    41,
+    19
+   ]
   },
   {
    "d": "2027-01-17",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Bocage Virois",
+   "adv": "RC Du Bocage Virois",
    "dom": true
   },
   {
    "d": "2027-01-24",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "C.A Aiglon",
+   "adv": "CA Aiglon",
    "dom": false,
    "r": [
     25,
     0
    ],
-   "nr": "Forfait de l'adversaire (25-0 attribué par la FFR)"
+   "nr": "Forfait de l'adversaire (score attribué par la FFR)"
   },
   {
    "d": "2027-02-07",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Cherbourg Hague",
+   "adv": "RC Cherbourg Hague",
    "dom": true
   },
   {
    "d": "2027-02-21",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "Dieppe U.C",
+   "adv": "Dieppe Universitaire Club",
    "dom": false
   },
   {
    "d": "2027-03-14",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "R.C Alençon",
+   "adv": "RC Alencon",
    "dom": true
   },
   {
    "d": "2027-03-21",
    "hp": "15h00",
    "hr": "13h45",
-   "adv": "Bayeux R.C",
+   "adv": "Bayeux Rugby Club",
    "dom": false,
    "r": [
     25,
     0
    ],
-   "nr": "Forfait de l'adversaire (25-0 attribué par la FFR)"
+   "nr": "Forfait de l'adversaire (score attribué par la FFR)"
   }
  ],
  "classement": {
   "p": [
    [
     "Dieppe Universitaire Club",
-    30
+    39
+   ],
+   [
+    "CA Aiglon",
+    27
    ],
    [
     "RC Alencon",
     24
    ],
    [
-    "CA Aiglon",
+    "RC Cherbourg Hague",
     22
    ],
    [
-    "RC Cherbourg Hague",
+    "RC St Lois",
     18
    ],
    [
     "RC Herouvillais",
-    7
+    12
    ],
    [
     "RC Du Bocage Virois",
-    6
-   ],
-   [
-    "RC St Lois",
     4
    ],
    [
     "Bayeux Rugby Club",
-    0
+    -2
    ]
   ],
   "r": [
    [
     "Dieppe Universitaire Club",
-    39
+    49
    ],
    [
     "RC Herouvillais",
-    35
+    40
    ],
    [
     "RC St Lois",
-    34
+    39
+   ],
+   [
+    "RC Cherbourg Hague",
+    30
    ],
    [
     "RC Alencon",
     30
    ],
    [
-    "RC Cherbourg Hague",
-    25
-   ],
-   [
     "RC Du Bocage Virois",
-    20
+    18
    ],
    [
     "CA Aiglon",
@@ -235,14 +246,14 @@
  },
  "stats": {
   "p": {
-   "marques": 130,
-   "concedes": 186,
-   "ecart": -56
+   "marques": 211,
+   "concedes": 253,
+   "ecart": -42
   },
   "r": {
-   "marques": 330,
-   "concedes": 116,
-   "ecart": 214
+   "marques": 371,
+   "concedes": 135,
+   "ecart": 236
   }
  }
 }
