@@ -3,8 +3,8 @@
     {
       "tag": "Club",
       "titre": "Bienvenue sur l'appli du RCH",
-      "texte": "Les actus du club apparaîtront ici. Les admins peuvent les modifier dans le fichier manuel.json.",
-      "date": "2026-11-26"
+      "texte": "Les actus du club apparaîtront ici.",
+      "date": ""
     }
   ],
   "infos": {
