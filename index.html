@@ -126,7 +126,7 @@ const CLUB = {
     r: [["Dieppe Universitaire Club",39],["RC Herouvillais",35],["RC St Lois",34],["RC Alencon",30],["RC Cherbourg Hague",25],["RC Du Bocage Virois",20],["CA Aiglon",-28],["Bayeux Rugby Club",-28]]
   },
   stats: { p:{marques:130,concedes:186,ecart:-56}, r:{marques:330,concedes:116,ecart:214} },
-  infos: { adresse:"2 Quartier Savary, 14200 Hérouville-Saint-Clair", entrainements:"À compléter", tel:"", mail:"" }
+  infos: { adresse:"Rugby Club Hérouvillais, 18 Rue de Bouvines, 14200 Hérouville-Saint-Clair", gymnase:"Rue de la Pompe, 14200 Hérouville-Saint-Clair", entrainements:"À compléter", tel:"", mail:"" }
 };
 // ==============================================================
 
@@ -170,7 +170,7 @@ async function main(){
   const fmt=(d,o)=>new Date(d+"T12:00").toLocaleDateString("fr-FR",o);
   const jour=d=>fmt(d,{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"").toUpperCase();
   const longd=d=>fmt(d,{weekday:"long",day:"numeric",month:"long"});
-  const today=new Date().toISOString().slice(0,10);
+  let today=new Date().toISOString().slice(0,10);
   const NOM="R.C.H";
   const S={equipe:"deux",lieu:"tous",clas:"p",ordreCal:"asc",ordreRes:"desc"};
 
@@ -263,9 +263,14 @@ async function main(){
     const l=RESEAUX.filter(([k])=>i[k]&&/^https?:\/\//i.test(i[k]));
     return l.length?`<div class="card"><h3>Suis le club</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${l.map(([k,n])=>`<a class="btn sec2" target="_blank" rel="noopener" href="${esc(i[k])}">${n}</a>`).join("")}</div></div>`:"";
   }
+  // adresses cliquables : ouvrent Google Maps
+  function adressesCard(i){
+    const l=[["Stade",i.adresse],["Gymnase",i.gymnase]].filter(([,a])=>a);
+    return l.length?`<div class="card"><h3>Adresses</h3>${l.map(([n,a])=>`<div style="margin-top:8px"><b>${n}</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}">${esc(a)}</a></div>`).join("")}</div>`:"";
+  }
   function drawClub(){
     const i=CLUB.infos;
-    $("club").innerHTML=ttl("Le","club")+carteNotifs(false)+`<div class="card"><h3>Entraînements</h3>${esc(i.entrainements)}</div><div class="card"><h3>Adresse</h3>${esc(i.adresse)}</div>`+
+    $("club").innerHTML=ttl("Le","club")+carteNotifs(false)+`<div class="card"><h3>Entraînements</h3>${esc(i.entrainements)}</div>`+adressesCard(i)+
       ((i.tel||i.mail)?`<div class="card"><h3>Contact</h3>${i.tel?`<a href="tel:${esc(i.tel.replace(/ /g,""))}">${esc(i.tel)}</a><br>`:""}${i.mail?`<a href="mailto:${esc(i.mail)}">${esc(i.mail)}</a>`:""}</div>`:"")+
       reseauxCard(i)+(SB?`<button class="btn sec2" data-go="admin">🔒 Espace admin</button>`:"");
   }
@@ -485,6 +490,15 @@ async function main(){
   const bientot=()=>sess&&sess.exp&&sess.exp<Date.now()/1000+900;
   if(bientot())rafraichirJeton();
   if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(!document.hidden&&bientot())rafraichirJeton()});
+  // retour dans l'appli : relit les données et ne redessine que si quelque chose a changé
+  const etatDonnees=()=>JSON.stringify([today,CLUB.matchs,CLUB.classement,CLUB.stats,CLUB.maj,CLUB.actus,CLUB.infos]);
+  document.addEventListener("visibilitychange",async()=>{
+    if(document.hidden)return;
+    const avant=etatDonnees();
+    today=new Date().toISOString().slice(0,10);
+    await chargerDonnees();
+    if(etatDonnees()!==avant){drawActus();drawAll();drawClub()}
+  });
   drawActus();drawAll();drawClub();majBadge();
   const h=location.hash.slice(1);show(tabs.some(t=>t[0]===h)||h==="admin"?h:"actus");
 }
