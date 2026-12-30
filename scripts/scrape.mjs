@@ -14,6 +14,20 @@ const COMPETS = {
     club: BASE + "/clubs/r-c-herouvillais/competitions/normandie-reserves-regionales-2-championnat-territorial/qualification-50165"
   }
 };
+// Équipes de jeunes (rassemblement avec Bayeux) : rangées à part dans data.json, sous "jeunes"
+const JEUNES = {
+  u19: {
+    nom:  "Rassemblement Bayeux/herouville M19", // nom tel qu'écrit par la FFR
+    cal:  BASE + "/regionales/normandie/normandie-regional-1-u19-championnat-territorial/qualification-50390/calendrier-resultats",
+    club: BASE + "/clubs/r-c-herouvillais/competitions/normandie-regional-1-u19-championnat-territorial/qualification-50390"
+  },
+  u16: {
+    nom:  "Rassemblement Bayeux/herouville M16",
+    cal:  BASE + "/regionales/normandie/normandie-regional-1-u16-championnat-territorial/qualification-50391/calendrier-resultats",
+    club: BASE + "/clubs/r-c-herouvillais/competitions/normandie-regional-1-u16-championnat-territorial/qualification-50391"
+  }
+};
+const EXEMPT = /^Club Exempt/i; // journée sans adversaire : ni match, ni ligne de classement
 const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -110,6 +124,31 @@ function lireStats($) {
   return { marques: concedes + e, concedes, ecart: e };
 }
 
+// Lit une équipe de jeunes ; en cas d'échec, ce qui n'a pas pu être relu est conservé
+async function lireJeunes(k, ancien) {
+  const { nom, cal, club } = JEUNES[k];
+  const res = { ...(ancien || {}) };
+  try {
+    const { $ } = await page(cal);
+    const liste = lireMatchs($, k).filter(x => (x.home === nom || x.away === nom) && !EXEMPT.test(x.home) && !EXEMPT.test(x.away));
+    console.log(`[${k}] matchs de l'équipe : ${liste.length}`);
+    if (liste.length < 10) throw new Error(`Seulement ${liste.length} matchs lus`);
+    res.matchs = liste.map(x => {
+      const dom = x.home === nom, m = { d: x.d, h: x.h, adv: dom ? x.away : x.home, dom };
+      if (x.s) m.s = dom ? x.s : [x.s[1], x.s[0]]; // toujours [notre équipe, adversaire]
+      return m;
+    }).sort((a, b) => a.d.localeCompare(b.d));
+  } catch (e) { console.log(`::warning::Calendrier "${k}" non mis à jour : ${e.message}`); }
+  try {
+    const { $ } = await page(club);
+    const c = lireClassement($).filter(x => !EXEMPT.test(x[0]));
+    if (c.length < 6) throw new Error(`${c.length} lignes de classement lues`);
+    res.classement = c;
+    res.stats = lireStats($);
+  } catch (e) { console.log(`::warning::Classement ou stats "${k}" non mis à jour : ${e.message}`); }
+  return res;
+}
+
 async function main() {
   const aujourdhui = new Date().toISOString().slice(0, 10);
   let ancien = {};
@@ -151,8 +190,11 @@ async function main() {
   }
   if (!reussi.p) throw new Error("La lecture de la Première a échoué : voir les lignes [p] ci-dessus.");
 
-  const nouveau = { matchs: Object.values(matchs).sort((a, b) => a.d.localeCompare(b.d)), classement, stats };
-  const memes = JSON.stringify({ matchs: ancien.matchs, classement: ancien.classement, stats: ancien.stats }) === JSON.stringify(nouveau);
+  const jeunes = {};
+  for (const k of ["u19", "u16"]) jeunes[k] = await lireJeunes(k, (ancien.jeunes || {})[k]);
+
+  const nouveau = { matchs: Object.values(matchs).sort((a, b) => a.d.localeCompare(b.d)), classement, stats, jeunes };
+  const memes = JSON.stringify({ matchs: ancien.matchs, classement: ancien.classement, stats: ancien.stats, jeunes: ancien.jeunes }) === JSON.stringify(nouveau);
   if (memes) { console.log("Aucun changement."); return; }
   fs.writeFileSync("data.json", JSON.stringify({ maj: new Date().toISOString(), ...nouveau }, null, 1));
   console.log("data.json mis à jour :", nouveau.matchs.length, "matchs");
