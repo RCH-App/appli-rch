@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T18:16:59.334Z",
+ "maj": "2026-12-30T07:57:13.683Z",
  "matchs": [
   {
    "d": "2026-09-27",
@@ -254,6 +254,354 @@
    "marques": 371,
    "concedes": 135,
    "ecart": 236
+  }
+ },
+ "jeunes": {
+  "u19": {
+   "matchs": [
+    {
+     "d": "2026-10-03",
+     "h": "14h00",
+     "adv": "RC Yvetotais",
+     "dom": false,
+     "s": [
+      0,
+      43
+     ]
+    },
+    {
+     "d": "2026-10-10",
+     "h": "14h00",
+     "adv": "Grand Rouen Vallee de Seine M19",
+     "dom": true,
+     "s": [
+      7,
+      41
+     ]
+    },
+    {
+     "d": "2026-11-07",
+     "h": "14h00",
+     "adv": "Ras Pontochon M19",
+     "dom": false,
+     "s": [
+      52,
+      15
+     ]
+    },
+    {
+     "d": "2026-11-14",
+     "h": "14h00",
+     "adv": "Ras Lisieux/honfleur/falaise M19",
+     "dom": false,
+     "s": [
+      13,
+      31
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "h": "14h00",
+     "adv": "Ovalie Des Portes de L'eure R1u19",
+     "dom": false,
+     "s": [
+      0,
+      60
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "h": "14h00",
+     "adv": "Dieppe/blangy/eu/forges M19",
+     "dom": true,
+     "s": [
+      18,
+      20
+     ]
+    },
+    {
+     "d": "2027-01-16",
+     "h": "14h00",
+     "adv": "Nordcot M19",
+     "dom": false
+    },
+    {
+     "d": "2027-01-23",
+     "h": "14h00",
+     "adv": "Asruc/rcmsa/rcb/rcpe M19",
+     "dom": true
+    },
+    {
+     "d": "2027-01-30",
+     "h": "14h00",
+     "adv": "RC Yvetotais",
+     "dom": true
+    },
+    {
+     "d": "2027-02-06",
+     "h": "14h00",
+     "adv": "Le Havre Athletic Rugby Club M19",
+     "dom": true
+    },
+    {
+     "d": "2027-02-13",
+     "h": "14h00",
+     "adv": "Grand Rouen Vallee de Seine M19",
+     "dom": false
+    },
+    {
+     "d": "2027-02-20",
+     "h": "14h00",
+     "adv": "Ras Pontochon M19",
+     "dom": true
+    },
+    {
+     "d": "2027-03-13",
+     "h": "14h00",
+     "adv": "Ras Lisieux/honfleur/falaise M19",
+     "dom": true
+    },
+    {
+     "d": "2027-03-20",
+     "h": "14h00",
+     "adv": "Le Havre Athletic Rugby Club M19",
+     "dom": false
+    },
+    {
+     "d": "2027-04-03",
+     "h": "14h00",
+     "adv": "Ovalie Des Portes de L'eure R1u19",
+     "dom": true
+    },
+    {
+     "d": "2027-04-10",
+     "h": "14h00",
+     "adv": "Dieppe/blangy/eu/forges M19",
+     "dom": false
+    },
+    {
+     "d": "2027-04-17",
+     "h": "14h00",
+     "adv": "Nordcot M19",
+     "dom": true
+    },
+    {
+     "d": "2027-05-08",
+     "h": "14h00",
+     "adv": "Asruc/rcmsa/rcb/rcpe M19",
+     "dom": false
+    }
+   ],
+   "classement": [
+    [
+     "Ovalie Des Portes de L'eure R1u19",
+     32
+    ],
+    [
+     "Grand Rouen Vallee de Seine M19",
+     31
+    ],
+    [
+     "RC Yvetotais",
+     26
+    ],
+    [
+     "Dieppe/blangy/eu/forges M19",
+     23
+    ],
+    [
+     "Ras Lisieux/honfleur/falaise M19",
+     19
+    ],
+    [
+     "Nordcot M19",
+     15
+    ],
+    [
+     "Le Havre Athletic Rugby Club M19",
+     7
+    ],
+    [
+     "Rassemblement Bayeux/herouville M19",
+     6
+    ],
+    [
+     "Ras Pontochon M19",
+     4
+    ],
+    [
+     "Asruc/rcmsa/rcb/rcpe M19",
+     -3
+    ]
+   ],
+   "stats": {
+    "marques": 90,
+    "concedes": 210,
+    "ecart": -120
+   }
+  },
+  "u16": {
+   "matchs": [
+    {
+     "d": "2026-10-03",
+     "h": "15h30",
+     "adv": "RC Yvetotais",
+     "dom": false,
+     "s": [
+      0,
+      25
+     ]
+    },
+    {
+     "d": "2026-10-10",
+     "h": "15h30",
+     "adv": "Grand Rouen Vallee de Seine M16",
+     "dom": true,
+     "s": [
+      0,
+      25
+     ]
+    },
+    {
+     "d": "2026-11-14",
+     "h": "15h30",
+     "adv": "Section Lexovienne Rugby",
+     "dom": false,
+     "s": [
+      34,
+      60
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "h": "15h30",
+     "adv": "Ovalie Des Portes de L'eure R1u16",
+     "dom": false,
+     "s": [
+      0,
+      25
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "h": "15h30",
+     "adv": "Dieppe/blangy/eu/forges M16",
+     "dom": true,
+     "s": [
+      25,
+      0
+     ]
+    },
+    {
+     "d": "2027-01-16",
+     "h": "15h30",
+     "adv": "Nordcot M16",
+     "dom": false
+    },
+    {
+     "d": "2027-01-23",
+     "h": "15h30",
+     "adv": "Rcmsa/asruc/rcb/rcpe M16",
+     "dom": true
+    },
+    {
+     "d": "2027-01-30",
+     "h": "15h30",
+     "adv": "RC Yvetotais",
+     "dom": false
+    },
+    {
+     "d": "2027-02-06",
+     "h": "15h30",
+     "adv": "Le Havre Athletic Rugby Club M16",
+     "dom": true
+    },
+    {
+     "d": "2027-02-13",
+     "h": "15h30",
+     "adv": "Grand Rouen Vallee de Seine M16",
+     "dom": false
+    },
+    {
+     "d": "2027-03-13",
+     "h": "15h30",
+     "adv": "Section Lexovienne Rugby",
+     "dom": true
+    },
+    {
+     "d": "2027-03-20",
+     "h": "15h30",
+     "adv": "Le Havre Athletic Rugby Club M16",
+     "dom": false
+    },
+    {
+     "d": "2027-04-03",
+     "h": "15h30",
+     "adv": "Ovalie Des Portes de L'eure R1u16",
+     "dom": false
+    },
+    {
+     "d": "2027-04-10",
+     "h": "15h30",
+     "adv": "Dieppe/blangy/eu/forges M16",
+     "dom": false
+    },
+    {
+     "d": "2027-04-17",
+     "h": "15h30",
+     "adv": "Nordcot M16",
+     "dom": true
+    },
+    {
+     "d": "2027-05-08",
+     "h": "15h30",
+     "adv": "Rcmsa/asruc/rcb/rcpe M16",
+     "dom": false
+    }
+   ],
+   "classement": [
+    [
+     "Le Havre Athletic Rugby Club M16",
+     23
+    ],
+    [
+     "Nordcot M16",
+     23
+    ],
+    [
+     "RC Yvetotais",
+     20
+    ],
+    [
+     "Grand Rouen Vallee de Seine M16",
+     19
+    ],
+    [
+     "Rcmsa/asruc/rcb/rcpe M16",
+     17
+    ],
+    [
+     "Ovalie Des Portes de L'eure R1u16",
+     10
+    ],
+    [
+     "Section Lexovienne Rugby",
+     5
+    ],
+    [
+     "Dieppe/blangy/eu/forges M16",
+     3
+    ],
+    [
+     "Rassemblement Bayeux/herouville M16",
+     1
+    ]
+   ],
+   "stats": {
+    "marques": 59,
+    "concedes": 135,
+    "ecart": -76
+   }
   }
  }
 }
